@@ -1,10 +1,3 @@
-external_components:
-  - source:
-      type: git
-      url: https://github.com/KaufHA/common
-    components: [ ddp ]
-    refresh: always
-
 esphome:
   name: cerebro
   friendly_name: "Cerebro"
@@ -24,13 +17,12 @@ wifi:
     password: "12345678"
 
 logger:
-  level: INFO
+  level: WARN
 api:
 ota:
   - platform: esphome
 captive_portal:
 web_server:
-ddp:
 debug:
 
 # ========== SENSORS ==========
@@ -67,8 +59,3 @@ light:
     variant: ws2812x
     name: "Light"
     restore_mode: RESTORE_DEFAULT_OFF
-    effects:
-      - random:
-      - addressable_ddp:
-          name: DDP
-          timeout: 2s
