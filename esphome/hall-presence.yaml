@@ -49,7 +49,7 @@ sensor:
     
   - platform: debug
     free:
-      name: "Available Heap"
+      name: "Free Heap"
 
   - platform: ld2420
     moving_distance:
@@ -76,7 +76,7 @@ binary_sensor:
 select:
   - platform: ld2420
     operating_mode:
-      name: "Operating Mode"
+      name: "Working Mode"
 
 number:
   - platform: ld2420
