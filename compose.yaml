@@ -9,6 +9,7 @@ services:
     volumes:
       - ./homeassistant:/config
       - /run/dbus:/run/dbus:ro
+      - ./media:/media
     network_mode: host
 
   esphome:
@@ -26,7 +27,7 @@ services:
     image: ghcr.io/riddix/home-assistant-matter-hub:latest
     restart: unless-stopped
     environment:
-      HAMH_HOME_ASSISTANT_URL: http://192.168.168.186:8123/
+      HAMH_HOME_ASSISTANT_URL: http://127.0.0.1:8123/
       HAMH_HOME_ASSISTANT_ACCESS_TOKEN: ${HAMH_ACCESS_TOKEN:-}
       HAMH_LOG_LEVEL: info
       HAMH_HTTP_PORT: "8482"
